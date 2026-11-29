@@ -1,54 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>@yield('title', 'Training Institute')</title>
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 </head>
 
-<body>
+<body class="d-flex flex-column min-vh-100 bg-light">
 
-<nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
-    <div class="container">
+    <!-- Navigation Bar -->
+    <x-navbar />
 
-        <a class="navbar-brand"
-           href="{{ route('students.index') }}">
-            Training Institute
-        </a>
+    <!-- Main Content -->
+    <main class="container flex-grow-1 py-3">
 
-        <div class="navbar-nav">
+        @if(session('success'))
+            <x-alert type="success">
+                {{ session('success') }}
+            </x-alert>
+        @endif
 
-            <a class="nav-link"
-               href="{{ route('students.index') }}">
-                Students
-            </a>
+        @if(session('error'))
+            <x-alert type="danger">
+                {{ session('error') }}
+            </x-alert>
+        @endif
 
-            <a class="nav-link"
-               href="{{ route('courses.index') }}">
-                Courses
-            </a>
+        @yield('content')
 
-        </div>
-    </div>
-</nav>
+    </main>
 
-<main class="container">
+    <!-- Footer -->
+    <x-footer />
 
-    @if (session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @yield('content')
-
-</main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
 
 </body>
+
 </html>

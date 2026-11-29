@@ -37,7 +37,7 @@
 
         <tr>
 
-            <td>{{ $course->id }}</td>
+            <td>{{ $courses->firstItem() + $loop->index }}</td>
 
             <td>{{ $course->name }}</td>
 
@@ -65,17 +65,10 @@
                     Edit
                 </a>
 
-                <form action="{{ route('courses.destroy', $course) }}"
-                      method="POST"
-                      class="d-inline"
-                      onsubmit="return confirm('Delete this course?');">
-
-                    @csrf
-                    @method('DELETE')
-
-                    <button class="btn btn-sm btn-danger">
-                        Delete
-                    </button>
+               <x-delete-button
+    :action="route('courses.destroy', $course)"
+    message="Are you sure you want to delete this course?"
+/>
 
                 </form>
 
