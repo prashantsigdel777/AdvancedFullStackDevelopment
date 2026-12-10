@@ -12,11 +12,16 @@ class Course extends Model
         'duration',
         'fee',
         'difficulty',
-        'is_active'
+        'is_active',
     ];
 
     protected $casts = [
         'fee' => 'decimal:2',
         'is_active' => 'boolean',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
